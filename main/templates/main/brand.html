@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ brand.name }} | Avtomobillar</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 60px 0;
+            border-radius: 0 0 50px 50px;
+            margin-bottom: 40px;
+        }
+        .car-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            background: #fff;
+        }
+        .car-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        .car-image {
+            height: 220px;
+            object-fit: cover;
+        }
+        .price-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: #2a5298;
+        }
+        .btn-detail {
+            border-radius: 10px;
+            padding: 10px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <section class="hero-section text-center shadow">
+        <div class="container">
+            <a href="/" class="btn btn-outline-light btn-sm float-start mt-2">
+                <i class="fas fa-arrow-left"></i> Orqaga
+            </a>
+            <h1 class="display-4 fw-bold">{{ brand.name }}</h1>
+            <p class="lead">Ushbu brend ostidagi barcha premium avtomobillar</p>
+        </div>
+    </section>
+
+    <div class="container pb-5">
+        <div class="row g-4">
+            {% for car in cars %}
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100 car-card shadow-sm">
+                    <div class="price-badge">${{ car.price }}</div>
+
+                    <img src="{{ car.image.url }}" class="card-img-top car-image" alt="{{ car.name }}">
+
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="card-title mb-0 fw-bold">{{ car.name }}</h5>
+                            <span class="badge bg-secondary">{{ car.year }}</span>
+                        </div>
+
+                        <p class="card-text text-muted small">
+                            <i class="fas fa-gas-pump me-1"></i> Benzin &nbsp;
+                            <i class="fas fa-cog me-1"></i> Avtomat &nbsp;
+                            <i class="fas fa-tachometer-alt me-1"></i> {{ car.speed }}
+                        </p>
+
+                        <hr>
+
+                        <a href="{% url 'car' car.id %}" class="btn btn-primary w-100 btn-detail">
+                            <i class="fas fa-info-circle me-1"></i> Batafsil ko'rish
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <i class="fas fa-car-side fa-4x text-muted mb-3"></i>
+                <h3 class="text-muted">Hozircha ushbu brendda mashinalar mavjud emas.</h3>
+                <a href="/" class="btn btn-primary mt-3">Bosh sahifaga qaytish</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
