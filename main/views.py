@@ -7,7 +7,8 @@ def home(request):
 
     context = {
         'brands': brands,
-        'cars': cars
+        'cars': cars,
+        'title': 'DriveHub'
     }
 
     return render(request, 'main/home.html', context)
@@ -19,6 +20,7 @@ def brands(request, brand_id: int):
     context = {
         'brand': brand,
         'cars': cars,
+        'title': brand.name
     }
 
     return render(request, 'main/brand.html', context)
@@ -28,6 +30,11 @@ def cars(request, car_id:int):
 
     context = {
         'car': car,
+        'title': car.name
     }
 
     return render(request, 'main/car.html', context)
+
+def car_add(request):
+    print(request.POST)
+    return render(request, 'main/car_add.html')

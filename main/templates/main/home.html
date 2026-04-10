@@ -1,89 +1,8 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Auto Salon | Home</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+{% extends 'base.html' %}
 
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block main %}
 
-    <style>
-        .brand-link {
-            transition: transform 0.3s;
-            text-decoration: none;
-            color: #333;
-        }
-        .brand-link:hover {
-            transform: scale(1.1);
-        }
-        .car-card {
-            transition: box-shadow 0.3s;
-        }
-        .car-card:hover {
-            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
-        }
-    </style>
-</head>
-<body>
-
-
-
-<div class="container py-5">
-
-<div class="hero-banner" style="
-    width: 100%;
-    height: auto;
-    background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('{% static 'img/sarlavha.png' %}');
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: top;
-    display: flex;
-    align-items: center;
-    position: relative;
-    font-family: 'Segoe UI', Roboto, sans-serif;
-    color: white;
-    margin-bottom: 30px;
-">
-    <div style="padding-left: 5%; max-width: 800px;">
-
-        <div style="padding-left: 5%; max-width: 800px; margin-top: 320px;">
-            <div style="
-    width: 80px;
-    height: 80px;
-    background: white;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-    overflow: hidden;
-">
-    <img src="{% static 'img/logo.png' %}"
-         alt="Logo"
-         style="
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-         ">
-</div>
-
-            <span style="
-                font-size: 2.5rem;
-                font-weight: 700;
-                letter-spacing: 2px;
-                text-transform: uppercase;
-                text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
-            ">DriveHub</span>
-        </div>
-    </div>
-</div>
-
-
-
-
-    <h3 class="mb-4 text-center">Brendlar</h3>
+     <h3 class="mb-4 text-center">Brendlar</h3>
     <div class="d-flex justify-content-center flex-wrap gap-4 mb-5">
         {% for brand in brands %}
         <a href="{% url 'brand' brand.id %}" class="brand-link text-center">
@@ -120,9 +39,4 @@
         {% endfor %}
     </div>
 
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
-</body>
-</html>
+    {% endblock main %}
